@@ -1,0 +1,148 @@
+.item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.item-name {
+  font-weight: 600;
+  font-size: 16px;
+  color: #1e293b;
+}
+
+.item-badge {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.item-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.item-label {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.item-control {
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.item-control:focus {
+  border-color: #3b82f6;
+  background: #ffffff;
+}
+
+.item-input-num {
+  width: 100px;
+  text-align: right;
+}
+
+.add-form {
+  display: flex;
+  gap: 8px;
+  max-width: 400px;
+  margin-bottom: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.add-input {
+  flex: 1;
+  padding: 9px 12px;
+  font-size: 14px;
+  color: #1e293b;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.add-input::placeholder {
+  color: #94a3b8;
+}
+
+.add-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.button {
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background: #3b82f6;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.button-remove {
+  background: #ff0000;
+}
+
+.button-remove:hover {
+  background: #ff0000;
+}
+
+.button-remove:active {
+  border-color: #3b82f6;
+}
+
+.button-remove:disabled {
+  background: #ffffff;
+}
+
+.add-button {
+  background: #3b82f6;
+}
+
+.add-button:hover {
+  background: #2563eb;
+}
+
+.add-button:active {
+  transform: scale(0.98);
+}
+
+.add-button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
