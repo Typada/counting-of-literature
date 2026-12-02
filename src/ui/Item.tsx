@@ -1,9 +1,10 @@
 import {useState} from "react";
 import {bucletCount, vizitcaCount} from "../constants/defaultCm.ts";
+import type {LiteratureType} from "../constants/literature-types.ts";
 
 export type OneLiteratureItemData = {
     name: string;
-    type: string;
+    type: LiteratureType;
     id: string,
     createdAt: string
 };

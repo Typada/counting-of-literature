@@ -5,8 +5,7 @@ import {MessagePopup} from "./MessagePopup.tsx";
 import styles from './BookList.module.css'
 import {Filtration} from "./Filtration.tsx";
 import {API_URL} from "../dal/config.ts";
-
-const TYPE = ['Публикация','Визитка', 'Буклет'];
+import {LITERATURE_TYPE_ORDER, type LiteratureType} from "../constants/literature-types.ts";
 
 export function BookList() {
 
@@ -27,11 +26,11 @@ export function BookList() {
         }
 
         if (sortOrGroup === 'Group') {
-            return copy.sort((a, b) => {
-                const indexA = TYPE.indexOf(a.type);
-                const indexB = TYPE.indexOf(b.type);
-                return (indexA === -1 ? 999 : indexA) - (indexB === -1 ? 999 : indexB);
-            });
+            const rank = (type: LiteratureType) => {
+                const index = LITERATURE_TYPE_ORDER.indexOf(type)
+                return index === -1 ? LITERATURE_TYPE_ORDER.length : index
+            }
+            return copy.sort((a, b) => rank(a.type) - rank(b.type))
         }
 
         // По умолчанию: "Date" (от новых к старым)
@@ -48,7 +47,7 @@ export function BookList() {
             .finally(() => setIsLoadingList(false))
     }, [])
 
-    const removeItem: RemoveItem = async (id) => {
+    const removeItem: RemoveItem = async (id:string) => {
         if (!books) return;
 
         const itemToDelete = books.find((book) => book.id === id);
