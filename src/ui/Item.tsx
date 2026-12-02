@@ -4,13 +4,13 @@ import {bucletCount, vizitcaCount} from "../constants/defaultCm.ts";
 export type OneLiteratureItemData = {
     name: string;
     type: string;
-    id: number,
+    id: string,
     createdAt: string
 };
 
 type Props = {
     itemInfo: OneLiteratureItemData;
-    onRemove: (id: number) => void
+    onRemove: (id: string) => void
 };
 
 export function Item({itemInfo, onRemove}: Props) {

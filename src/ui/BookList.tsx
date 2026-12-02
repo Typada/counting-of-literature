@@ -1,9 +1,10 @@
 import {useEffect, useMemo, useState} from "react";
 import {Item, type OneLiteratureItemData} from "./Item.tsx";
-import {getTracks, type RemoveItem} from "../api/api.ts";
+import {getTracks, type RemoveItem} from "../dal/api.ts";
 import {MessagePopup} from "./MessagePopup.tsx";
 import styles from './BookList.module.css'
 import {Filtration} from "./Filtration.tsx";
+import {API_URL} from "../dal/config.ts";
 
 const TYPE = ['Публикация','Визитка', 'Буклет'];
 
@@ -53,7 +54,7 @@ export function BookList() {
         const itemToDelete = books.find((book) => book.id === id);
         if (!itemToDelete) return;
 
-        const response = await fetch(`http://localhost:3000/data/${id}`, {
+        const response = await fetch(`${API_URL}${id}`, {
             method: 'DELETE',
         })
 
@@ -73,7 +74,7 @@ export function BookList() {
         setIsAdding(true);
 
         try {
-            const response = await fetch("http://localhost:3000/data", {
+            const response = await fetch(API_URL, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
