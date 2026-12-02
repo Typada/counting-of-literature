@@ -1,13 +1,11 @@
 import {useState} from "react";
-import {bucletCount, vizitcaCount} from "../constants/defaultCm.ts";
-import type {LiteratureType} from "../constants/literature-types.ts";
-
-export type OneLiteratureItemData = {
-    name: string;
-    type: LiteratureType;
-    id: string,
-    createdAt: string
-};
+import {
+    LITERATURE_TYPE_ORDER,
+    LITERATURE_TYPES,
+    type LiteratureType,
+    type OneLiteratureItemData
+} from "../constants/literature-types.ts";
+import {calcAmount} from "../utils/calcAmount.ts";
 
 type Props = {
     itemInfo: OneLiteratureItemData;
@@ -16,18 +14,9 @@ type Props = {
 
 export function Item({itemInfo, onRemove}: Props) {
 
-    const [selectValue, setSelectValue] = useState<string>(itemInfo.type);
-    const [amount, setAmount] = useState<number>(0);
+    const [type, setType] = useState<LiteratureType>(itemInfo.type);
     const [smValue, setSmValue] = useState<string>('');
-
-    function calcAmount(value: string, type: string) {
-        if (type === 'Визитка') {
-            setAmount(vizitcaCount * Number(value))
-        }
-        if (type === 'Буклет') {
-            setAmount(bucletCount * Number(value))
-        }
-    }
+    const amount = calcAmount(type, Number(smValue) || 0)
 
     const remove = () => {
         onRemove?.(itemInfo.id)
@@ -41,27 +30,27 @@ export function Item({itemInfo, onRemove}: Props) {
             </button>
             <div className="item-header">
                 <span className="item-name">{itemInfo.name}</span>
-                <span className="item-badge">{selectValue}</span>
+                <span className="item-badge">{type}</span>
             </div>
 
             <div className="item-field">
                 <label className="item-label">Тип:</label>
                 <select className="item-control"
-                        defaultValue={itemInfo.type}
+                        value={type}
                         onChange={(e) => {
-                            const newType = e.target.value;
-                            calcAmount(smValue, newType)
-                            setSelectValue(newType)
+                            setType(e.target.value as LiteratureType)
                         }}
 
                 >
-                    <option value="Публикация">Публикация</option>
-                    <option value="Визитка">Визитка</option>
-                    <option value="Буклет">Буклет / карточка для служения</option>
+                    {
+                        LITERATURE_TYPE_ORDER.map((type) => (
+                            <option key={type} value={type}>{type}</option>
+                        ))
+                    }
                 </select>
             </div>
             {
-                selectValue !== 'Публикация' ?
+                type !== LITERATURE_TYPES.publication ?
                     <>
                         <div className="item-row">
                             <label className="item-label">Размер (sm):</label>
@@ -72,7 +61,6 @@ export function Item({itemInfo, onRemove}: Props) {
                                 onChange={(e) => {
                                     const newSm = e.target.value;
                                     setSmValue(newSm);
-                                    calcAmount(newSm, selectValue)
                                 }}
                             />
                         </div>

@@ -1,5 +1,14 @@
+import {BOOKLET_COUNT, CARD_COUNT} from "./defaultCm.ts";
+
+export type OneLiteratureItemData = {
+    name: string;
+    type: LiteratureType;
+    id: string,
+    createdAt: string
+};
+
 export const LITERATURE_TYPES = {
-    publication: 'Публикации',
+    publication: 'Публикация',
     card: 'Визитка',
     booklet: 'Буклет',
 } as const
@@ -9,3 +18,9 @@ export type LiteratureType =
 
 export const LITERATURE_TYPE_ORDER: LiteratureType[] =
     Object.values(LITERATURE_TYPES)
+
+export const MULTIPLIER_BY_TYPE: Record<LiteratureType, number> = {
+    [LITERATURE_TYPES.publication]: 0,
+    [LITERATURE_TYPES.card]: CARD_COUNT,
+    [LITERATURE_TYPES.booklet]: BOOKLET_COUNT,
+}

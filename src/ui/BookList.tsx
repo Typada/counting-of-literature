@@ -1,11 +1,11 @@
 import {useEffect, useMemo, useState} from "react";
-import {Item, type OneLiteratureItemData} from "./Item.tsx";
+import {Item} from "./Item.tsx";
 import {getTracks, type RemoveItem} from "../dal/api.ts";
 import {MessagePopup} from "./MessagePopup.tsx";
 import styles from './BookList.module.css'
 import {Filtration} from "./Filtration.tsx";
 import {API_URL} from "../dal/config.ts";
-import {LITERATURE_TYPE_ORDER, type LiteratureType} from "../constants/literature-types.ts";
+import {LITERATURE_TYPE_ORDER, type LiteratureType, type OneLiteratureItemData} from "../constants/literature-types.ts";
 
 export function BookList() {
 
@@ -47,13 +47,13 @@ export function BookList() {
             .finally(() => setIsLoadingList(false))
     }, [])
 
-    const removeItem: RemoveItem = async (id:string) => {
+    const removeItem: RemoveItem = async (id: string) => {
         if (!books) return;
 
         const itemToDelete = books.find((book) => book.id === id);
         if (!itemToDelete) return;
 
-        const response = await fetch(`${API_URL}${id}`, {
+        const response = await fetch(`${API_URL}/${id}`, {
             method: 'DELETE',
         })
 
@@ -121,16 +121,18 @@ export function BookList() {
                     }}
                 />
                 <select className="item-control"
-                        defaultValue="Публикация"
+                        value="Публикация"
                         onChange={(e) => {
                             const newType = e.target.value;
                             setTypeValue(newType)
                         }}
 
                 >
-                    <option value="Публикация">Публикация</option>
-                    <option value="Визитка">Визитка</option>
-                    <option value="Буклет">Буклет / карточка для служения</option>
+                    {
+                        LITERATURE_TYPE_ORDER.map((type) => (
+                            <option key={type} value={type}>{type}</option>
+                        ))
+                    }
                 </select>
                 <button type="button" className="button add-button"
                         onClick={() => {
@@ -147,7 +149,7 @@ export function BookList() {
             {isLoadingList ? <div>Загрузка списка литературы...</div> : ''}
             {isEmptyValue ? <div>Введите текст</div> : ''}
 
-            <Filtration sortOrGroup={sortOrGroup} onChange={setSortOrGroup} />
+            <Filtration sortOrGroup={sortOrGroup} onChange={setSortOrGroup}/>
 
             <div className={styles.grid}>
                 {isLoadingList ? (
