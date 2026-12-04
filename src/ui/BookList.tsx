@@ -1,10 +1,9 @@
 import {useEffect, useMemo, useState} from "react";
 import {Item} from "./Item.tsx";
-import {deleteItem, getItems} from "../dal/api.ts";
+import {createItem, deleteItem, getItems} from "../dal/api.ts";
 import {MessagePopup} from "./MessagePopup.tsx";
 import styles from './BookList.module.css'
 import {Filtration} from "./Filtration.tsx";
-import {API_URL} from "../dal/config.ts";
 import {
     LITERATURE_TYPE_ORDER,
     DEFAULT_LITERATURE_TYPE,
@@ -15,11 +14,12 @@ import {DEFAULT_LITERATURE_SORT, LITERATURE_SORT, type LITERATURE_SORT_TYPE} fro
 
 export function BookList() {
 
-    const [books, setBooks] = useState<Array<OneLiteratureItemData> | null>(null);
+    const [books, setBooks] = useState<Array<OneLiteratureItemData>>([]);
     const [newItemValue, setNewItemValue] = useState<string>('');
     const [isEmptyValue, setIsEmptyValue] = useState<boolean | null>(null);
     const [isAdding, setIsAdding] = useState<boolean>(false);
     const [isLoadingList, setIsLoadingList] = useState<boolean>(true);
+    const [isErrorOnLoadList, setIsErrorOnLoadList] = useState<boolean>(false);
     const [typeValue, setTypeValue] = useState<LiteratureType>(DEFAULT_LITERATURE_TYPE);
     const [sortOrGroup, setSortOrGroup] = useState<LITERATURE_SORT_TYPE>(DEFAULT_LITERATURE_SORT);
 
@@ -50,14 +50,18 @@ export function BookList() {
     useEffect(() => {
         getItems()
             .then(res => setBooks(res))
+            .catch(e => {
+                setIsErrorOnLoadList(true)
+                console.error(e)
+            })
             .finally(() => setIsLoadingList(false))
     }, [])
 
     const removeItem = async (id: string) => {
         try {
             await deleteItem(id);
-            setBooks((prev)=> {
-                return prev && prev.filter((book)=> book.id !== id)
+            setBooks((prev) => {
+                return prev.filter((book) => book.id !== id)
             })
         } catch (e) {
             console.error(e)
@@ -70,28 +74,9 @@ export function BookList() {
         setIsAdding(true);
 
         try {
-            const response = await fetch(API_URL, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    name: item,
-                    type: typeValue, // default type
-                    createdAt: new Date().toISOString(),
-                }),
-            });
-
-            if (!response.ok) {
-                return;
-            }
-
-            const createdBook = await response.json();
+            const createdBook = await createItem(item, typeValue);
 
             setBooks((prevBooks) => {
-                if (prevBooks === null) {
-                    return [createdBook];
-                }
                 return [...prevBooks, createdBook]
             });
 
@@ -142,15 +127,20 @@ export function BookList() {
                     Add new item
                 </button>
             </div>
-            {isLoadingList ? <div>Загрузка списка литературы...</div> : ''}
+            {isErrorOnLoadList ? <div>Ошибка загрузки списка</div> : ''}
             {isEmptyValue ? <div>Введите текст</div> : ''}
 
             <Filtration sortOrGroup={sortOrGroup} onChange={setSortOrGroup}/>
 
+
             <div className={styles.grid}>
                 {isLoadingList ? (
-                    <div>Загрузка списка...</div>
-                ) : sortedItems && sortedItems.length > 0 ? (
+                    <div>Загрузка списка литературы...</div>
+                ) : isErrorOnLoadList ? (
+                    <div>Ошибка загрузки списка</div>
+                ) : books.length === 0 ? (
+                    <div>Литературы нет</div>
+                ) : (
                     sortedItems.map((item) => (
                         <Item
                             itemInfo={item}
@@ -158,8 +148,6 @@ export function BookList() {
                             onRemove={removeItem}
                         />
                     ))
-                ) : (
-                    <div>Литературы нету</div>
                 )}
             </div>
         </>
