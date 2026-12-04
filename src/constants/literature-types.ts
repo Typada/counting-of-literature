@@ -1,4 +1,4 @@
-import {BOOKLET_COUNT, CARD_COUNT} from "./defaultCm.ts";
+import {BOOKLET_COUNT, CARD_COUNT} from "./defaultSm.ts";
 
 export type OneLiteratureItemData = {
     name: string;
