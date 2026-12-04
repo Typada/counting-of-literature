@@ -1,11 +1,16 @@
 import {useEffect, useMemo, useState} from "react";
 import {Item} from "./Item.tsx";
-import {getItems, type RemoveItem} from "../dal/api.ts";
+import {deleteItem, getItems} from "../dal/api.ts";
 import {MessagePopup} from "./MessagePopup.tsx";
 import styles from './BookList.module.css'
 import {Filtration} from "./Filtration.tsx";
 import {API_URL} from "../dal/config.ts";
-import {LITERATURE_TYPE_ORDER, DEFAULT_LITERATURE_TYPE, type LiteratureType, type OneLiteratureItemData} from "../constants/literature-types.ts";
+import {
+    LITERATURE_TYPE_ORDER,
+    DEFAULT_LITERATURE_TYPE,
+    type LiteratureType,
+    type OneLiteratureItemData
+} from "../constants/literature-types.ts";
 import {DEFAULT_LITERATURE_SORT, LITERATURE_SORT, type LITERATURE_SORT_TYPE} from "../constants/literature-sort.ts";
 
 export function BookList() {
@@ -48,23 +53,14 @@ export function BookList() {
             .finally(() => setIsLoadingList(false))
     }, [])
 
-    const removeItem: RemoveItem = async (id: string) => {
-        if (!books) return;
-
-        const itemToDelete = books.find((book) => book.id === id);
-        if (!itemToDelete) return;
-
-        const response = await fetch(`${API_URL}/${id}`, {
-            method: 'DELETE',
-        })
-
-        if (response.ok) {
-            setBooks((prevBooks) => {
-                if (prevBooks === null) {
-                    return null;
-                }
-                return prevBooks.filter((book) => book.id !== id)
+    const removeItem = async (id: string) => {
+        try {
+            await deleteItem(id);
+            setBooks((prev)=> {
+                return prev && prev.filter((book)=> book.id !== id)
             })
+        } catch (e) {
+            console.error(e)
         }
     }
 
