@@ -5,7 +5,7 @@ import {MessagePopup} from "./MessagePopup.tsx";
 import styles from './BookList.module.css'
 import {Filtration} from "./Filtration.tsx";
 import {API_URL} from "../dal/config.ts";
-import {LITERATURE_TYPE_ORDER, type LiteratureType, type OneLiteratureItemData} from "../constants/literature-types.ts";
+import {LITERATURE_TYPE_ORDER, DEFAULT_LITERATURE_TYPE, type LiteratureType, type OneLiteratureItemData} from "../constants/literature-types.ts";
 
 export function BookList() {
 
@@ -14,7 +14,7 @@ export function BookList() {
     const [isEmptyValue, setIsEmptyValue] = useState<boolean | null>(null);
     const [isAdding, setIsAdding] = useState<boolean>(false);
     const [isLoadingList, setIsLoadingList] = useState<boolean>(true);
-    const [typeValue, setTypeValue] = useState<string>("Публикация");
+    const [typeValue, setTypeValue] = useState<LiteratureType>(DEFAULT_LITERATURE_TYPE);
     const [sortOrGroup, setSortOrGroup] = useState<string>("Date");
 
     const sortedItems = useMemo(() => {
@@ -121,10 +121,9 @@ export function BookList() {
                     }}
                 />
                 <select className="item-control"
-                        value="Публикация"
+                        value={DEFAULT_LITERATURE_TYPE}
                         onChange={(e) => {
-                            const newType = e.target.value;
-                            setTypeValue(newType)
+                            setTypeValue(e.target.value as LiteratureType)
                         }}
 
                 >

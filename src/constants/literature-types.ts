@@ -24,3 +24,5 @@ export const MULTIPLIER_BY_TYPE: Record<LiteratureType, number> = {
     [LITERATURE_TYPES.card]: CARD_COUNT,
     [LITERATURE_TYPES.booklet]: BOOKLET_COUNT,
 }
+
+export const DEFAULT_LITERATURE_TYPE: LiteratureType = LITERATURE_TYPES.publication
