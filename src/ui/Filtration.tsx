@@ -1,9 +1,10 @@
 import styles from './Filtration.module.css'
 import clsx from 'clsx'
+import {LITERATURE_SORT_ORDER, type LITERATURE_SORT_TYPE} from "../constants/literature-sort.ts";
 
 type Props = {
-    sortOrGroup: string;
-    onChange: (value: string) => void;
+    sortOrGroup: LITERATURE_SORT_TYPE;
+    onChange: (value: LITERATURE_SORT_TYPE) => void;
 }
 
 export const Filtration = ({ sortOrGroup, onChange }: Props) => {
@@ -13,11 +14,13 @@ export const Filtration = ({ sortOrGroup, onChange }: Props) => {
         <select
             className={className}
             value={sortOrGroup}
-            onChange={(e) => onChange(e.target.value)}
+            onChange={(e) => onChange(e.target.value as LITERATURE_SORT_TYPE)}
         >
-            <option value="Date">По дате добавления</option>
-            <option value="Group">Группировать по типу</option>
-            <option value="Named">По названию</option>
+            {
+                LITERATURE_SORT_ORDER.map((sort) => {
+                    return <option key={sort} value={sort}>{sort}</option>
+                })
+            }
         </select>
     );
 };

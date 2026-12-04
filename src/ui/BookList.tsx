@@ -6,6 +6,7 @@ import styles from './BookList.module.css'
 import {Filtration} from "./Filtration.tsx";
 import {API_URL} from "../dal/config.ts";
 import {LITERATURE_TYPE_ORDER, DEFAULT_LITERATURE_TYPE, type LiteratureType, type OneLiteratureItemData} from "../constants/literature-types.ts";
+import {DEFAULT_LITERATURE_SORT, LITERATURE_SORT, type LITERATURE_SORT_TYPE} from "../constants/literature-sort.ts";
 
 export function BookList() {
 
@@ -15,17 +16,17 @@ export function BookList() {
     const [isAdding, setIsAdding] = useState<boolean>(false);
     const [isLoadingList, setIsLoadingList] = useState<boolean>(true);
     const [typeValue, setTypeValue] = useState<LiteratureType>(DEFAULT_LITERATURE_TYPE);
-    const [sortOrGroup, setSortOrGroup] = useState<string>("Date");
+    const [sortOrGroup, setSortOrGroup] = useState<LITERATURE_SORT_TYPE>(DEFAULT_LITERATURE_SORT);
 
     const sortedItems = useMemo(() => {
         if (!books) return [];
         const copy = [...books];
 
-        if (sortOrGroup === 'Named') {
+        if (sortOrGroup === LITERATURE_SORT.named) {
             return copy.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
         }
 
-        if (sortOrGroup === 'Group') {
+        if (sortOrGroup === LITERATURE_SORT.group) {
             const rank = (type: LiteratureType) => {
                 const index = LITERATURE_TYPE_ORDER.indexOf(type)
                 return index === -1 ? LITERATURE_TYPE_ORDER.length : index
