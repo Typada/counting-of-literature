@@ -23,6 +23,12 @@
       "type": "Визитка",
       "createdAt": "2026-12-02T12:48:10.825Z",
       "id": "qeG8zsiwnkQ"
+    },
+    {
+      "name": "Мир во всем мире - возможно ли такое",
+      "type": "Публикация",
+      "createdAt": "2026-12-04T12:07:20.027Z",
+      "id": "ijjuzSfOdPE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

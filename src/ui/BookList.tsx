@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useState} from "react";
 import {Item} from "./Item.tsx";
-import {getTracks, type RemoveItem} from "../dal/api.ts";
+import {getItems, type RemoveItem} from "../dal/api.ts";
 import {MessagePopup} from "./MessagePopup.tsx";
 import styles from './BookList.module.css'
 import {Filtration} from "./Filtration.tsx";
@@ -43,7 +43,7 @@ export function BookList() {
     }, [books, sortOrGroup]);
 
     useEffect(() => {
-        getTracks()
+        getItems()
             .then(res => setBooks(res))
             .finally(() => setIsLoadingList(false))
     }, [])
