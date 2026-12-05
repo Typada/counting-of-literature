@@ -19,6 +19,11 @@ export type LiteratureType =
 export const LITERATURE_TYPE_ORDER: LiteratureType[] =
     Object.values(LITERATURE_TYPES)
 
+
+export const isLiteratureType = (newType: string) => {
+    return LITERATURE_TYPE_ORDER.some((type) => type === newType)
+}
+
 export const MULTIPLIER_BY_TYPE: Record<LiteratureType, number> = {
     [LITERATURE_TYPES.publication]: 0,
     [LITERATURE_TYPES.card]: CARD_COUNT,

@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useState} from "react";
 import {Item} from "./Item.tsx";
-import {createItem, deleteItem, getItems} from "../dal/api.ts";
+import {createItem, deleteItem, getItems, updateItem} from "../dal/api.ts";
 import {MessagePopup} from "./MessagePopup.tsx";
 import styles from './BookList.module.css'
 import {Filtration} from "./Filtration.tsx";
@@ -87,6 +87,16 @@ export function BookList() {
         }
     }
 
+    async function updateItemType(id: string, newType: string): Promise<void> {
+        try {
+            const update = await updateItem(id, newType);
+            setBooks((prev) => {
+                return prev.map((b) => (b.id === id ? update : b))
+            })
+        } catch (e) {
+            console.error(e)
+        }
+    }
 
     return (
         <>
@@ -146,6 +156,7 @@ export function BookList() {
                             itemInfo={item}
                             key={item.id}
                             onRemove={removeItem}
+                            onUpdateItemType={updateItemType}
                         />
                     ))
                 )}

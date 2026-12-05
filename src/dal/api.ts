@@ -1,4 +1,5 @@
 import {API_URL} from "./config.ts";
+import type {OneLiteratureItemData} from "../constants/literature-types.ts";
 
 export const getItems = () => {
     const promise = fetch(API_URL, {}).then(res => res.json())
@@ -27,4 +28,18 @@ export async function createItem(item: string | null, typeValue: string) {
 
     if (!response.ok) throw new Error(`Не удалось создать запись: ${response.status}`)
     return response.json()
+}
+
+export async function updateItem(id: string, newType: string): Promise<OneLiteratureItemData> {
+    const res = await fetch(`${API_URL}/${id}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            type: newType
+        })
+    })
+    if (!res.ok) throw new Error(`Не удалось обновить статус у публикации с таким id ${id}: ${res.status}`)
+    return res.json()
 }

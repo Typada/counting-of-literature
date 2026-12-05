@@ -1,8 +1,8 @@
 import {useState} from "react";
 import {
+    isLiteratureType,
     LITERATURE_TYPE_ORDER,
     LITERATURE_TYPES,
-    type LiteratureType,
     type OneLiteratureItemData
 } from "../constants/literature-types.ts";
 import {calcAmount} from "../utils/calcAmount.ts";
@@ -10,13 +10,12 @@ import {calcAmount} from "../utils/calcAmount.ts";
 type Props = {
     itemInfo: OneLiteratureItemData;
     onRemove: (id: string) => void
+    onUpdateItemType: (id: string, newType: string) => void
 };
 
-export function Item({itemInfo, onRemove}: Props) {
-
-    const [type, setType] = useState<LiteratureType>(itemInfo.type);
+export function Item({itemInfo, onRemove, onUpdateItemType}: Props) {
     const [smValue, setSmValue] = useState<string>('');
-    const amount = calcAmount(type, Number(smValue) || 0)
+    const amount = calcAmount(itemInfo.type, Number(smValue) || 0)
 
     const remove = () => {
         onRemove?.(itemInfo.id)
@@ -25,20 +24,21 @@ export function Item({itemInfo, onRemove}: Props) {
     return (
         <div className="item-card">
             <button className={"button button-remove"}
-            onClick={remove}>
+                    onClick={remove}>
                 Удалить
             </button>
             <div className="item-header">
                 <span className="item-name">{itemInfo.name}</span>
-                <span className="item-badge">{type}</span>
+                <span className="item-badge">{itemInfo.type}</span>
             </div>
 
             <div className="item-field">
                 <label className="item-label">Тип:</label>
                 <select className="item-control"
-                        value={type}
+                        value={itemInfo.type}
                         onChange={(e) => {
-                            setType(e.target.value as LiteratureType)
+                            const next = e.target.value;
+                            if(isLiteratureType(next)) onUpdateItemType(itemInfo.id, next)
                         }}
 
                 >
@@ -50,7 +50,7 @@ export function Item({itemInfo, onRemove}: Props) {
                 </select>
             </div>
             {
-                type !== LITERATURE_TYPES.publication ?
+                itemInfo.type !== LITERATURE_TYPES.publication ?
                     <>
                         <div className="item-row">
                             <label className="item-label">Размер (sm):</label>
