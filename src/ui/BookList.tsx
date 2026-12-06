@@ -90,7 +90,7 @@ export function BookList() {
                     }}
                 />
                 <select className="item-control"
-                        value={DEFAULT_LITERATURE_TYPE}
+                        value={typeValue}
                         onChange={(e) => {
                             setTypeValue(e.target.value as LiteratureType)
                         }}
