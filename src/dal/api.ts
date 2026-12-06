@@ -1,10 +1,10 @@
 import {API_URL} from "./config.ts";
 import type {OneLiteratureItemData} from "../constants/literature-types.ts";
 
-export const getItems = () => {
-    const promise = fetch(API_URL, {}).then(res => res.json())
-
-    return promise;
+export async function getItems(): Promise<OneLiteratureItemData[]> {
+    const res = await fetch(API_URL)
+    if (!res.ok) throw new Error(`Не удалось загрузить список: ${res.status}`)
+    return res.json()
 }
 
 

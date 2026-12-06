@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useState} from "react";
+import {useMemo, useState} from "react";
 import {Item} from "./Item.tsx";
 import {createItem, deleteItem, getItems, updateItem} from "../dal/api.ts";
 import {MessagePopup} from "./MessagePopup.tsx";
@@ -7,25 +7,29 @@ import {Filtration} from "./Filtration.tsx";
 import {
     LITERATURE_TYPE_ORDER,
     DEFAULT_LITERATURE_TYPE,
-    type LiteratureType,
-    type OneLiteratureItemData
+    type LiteratureType, type OneLiteratureItemData,
 } from "../constants/literature-types.ts";
 import {DEFAULT_LITERATURE_SORT, LITERATURE_SORT, type LITERATURE_SORT_TYPE} from "../constants/literature-sort.ts";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {BOOKS_KEY} from "../dal/config.ts";
 
 export function BookList() {
 
-    const [books, setBooks] = useState<Array<OneLiteratureItemData>>([]);
     const [newItemValue, setNewItemValue] = useState<string>('');
     const [isEmptyValue, setIsEmptyValue] = useState<boolean | null>(null);
     const [isAdding, setIsAdding] = useState<boolean>(false);
-    const [isLoadingList, setIsLoadingList] = useState<boolean>(true);
-    const [isErrorOnLoadList, setIsErrorOnLoadList] = useState<boolean>(false);
     const [typeValue, setTypeValue] = useState<LiteratureType>(DEFAULT_LITERATURE_TYPE);
     const [sortOrGroup, setSortOrGroup] = useState<LITERATURE_SORT_TYPE>(DEFAULT_LITERATURE_SORT);
 
-    const sortedItems = useMemo(() => {
-        if (!books) return [];
-        const copy = [...books];
+    const {isPending, isError, data} = useQuery({
+        queryKey: BOOKS_KEY,
+        queryFn: getItems,
+    });
+    const queryClient = useQueryClient()
+
+    const sortedItems: OneLiteratureItemData[] = useMemo(() => {
+        if (!data) return [];
+        const copy = [...data];
 
         if (sortOrGroup === LITERATURE_SORT.named) {
             return copy.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
@@ -45,28 +49,12 @@ export function BookList() {
             const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
             return timeB - timeA;
         });
-    }, [books, sortOrGroup]);
+    }, [data, sortOrGroup]);
 
-    useEffect(() => {
-        getItems()
-            .then(res => setBooks(res))
-            .catch(e => {
-                setIsErrorOnLoadList(true)
-                console.error(e)
-            })
-            .finally(() => setIsLoadingList(false))
-    }, [])
-
-    const removeItem = async (id: string) => {
-        try {
-            await deleteItem(id);
-            setBooks((prev) => {
-                return prev.filter((book) => book.id !== id)
-            })
-        } catch (e) {
-            console.error(e)
-        }
-    }
+    const removeMutation = useMutation({
+        mutationFn: deleteItem,
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: BOOKS_KEY }),
+    })
 
     async function pushItems(item: string | null): Promise<void> {
         if (isAdding) return;
@@ -137,25 +125,23 @@ export function BookList() {
                     Add new item
                 </button>
             </div>
-            {isErrorOnLoadList ? <div>Ошибка загрузки списка</div> : ''}
             {isEmptyValue ? <div>Введите текст</div> : ''}
 
             <Filtration sortOrGroup={sortOrGroup} onChange={setSortOrGroup}/>
 
-
             <div className={styles.grid}>
-                {isLoadingList ? (
+                {isPending ? (
                     <div>Загрузка списка литературы...</div>
-                ) : isErrorOnLoadList ? (
+                ) : isError ? (
                     <div>Ошибка загрузки списка</div>
-                ) : books.length === 0 ? (
+                ) : data.length === 0 ? (
                     <div>Литературы нет</div>
                 ) : (
                     sortedItems.map((item) => (
                         <Item
                             itemInfo={item}
                             key={item.id}
-                            onRemove={removeItem}
+                            onRemove={(id) => removeMutation.mutate(id)}
                             onUpdateItemType={updateItemType}
                         />
                     ))
