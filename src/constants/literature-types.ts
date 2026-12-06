@@ -1,6 +1,6 @@
 import {BOOKLET_COUNT, CARD_COUNT} from "./defaultSm.ts";
 
-export type OneLiteratureItemData = {
+export type OneLiteratureData = {
     name: string;
     type: LiteratureType;
     id: string,

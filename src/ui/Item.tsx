@@ -2,15 +2,15 @@ import {useState} from "react";
 import {
     isLiteratureType,
     LITERATURE_TYPE_ORDER,
-    LITERATURE_TYPES,
-    type OneLiteratureItemData
+    LITERATURE_TYPES, type LiteratureType,
+    type OneLiteratureData
 } from "../constants/literature-types.ts";
 import {calcAmount} from "../utils/calcAmount.ts";
 
 type Props = {
-    itemInfo: OneLiteratureItemData;
+    itemInfo: OneLiteratureData;
     onRemove: (id: string) => void
-    onUpdateItemType: (id: string, newType: string) => void
+    onUpdateItemType: (id: string, newType: LiteratureType) => void
 };
 
 export function Item({itemInfo, onRemove, onUpdateItemType}: Props) {
@@ -38,7 +38,7 @@ export function Item({itemInfo, onRemove, onUpdateItemType}: Props) {
                         value={itemInfo.type}
                         onChange={(e) => {
                             const next = e.target.value;
-                            if(isLiteratureType(next)) onUpdateItemType(itemInfo.id, next)
+                            if(isLiteratureType(next)) onUpdateItemType(itemInfo.id, next as LiteratureType)
                         }}
 
                 >

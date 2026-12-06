@@ -1,14 +1,14 @@
 import {API_URL} from "./config.ts";
-import type {OneLiteratureItemData} from "../constants/literature-types.ts";
+import type {OneLiteratureData} from "../constants/literature-types.ts";
 
-export async function getItems(): Promise<OneLiteratureItemData[]> {
+export async function getItems(): Promise<OneLiteratureData[]> {
     const res = await fetch(API_URL)
     if (!res.ok) throw new Error(`Не удалось загрузить список: ${res.status}`)
     return res.json()
 }
 
 
-export async function deleteItem(id: string): Promise<void> {
+export async function deleteBook(id: string): Promise<void> {
     const res = await fetch(`${API_URL}/${id}`, {method: 'DELETE'})
     if (!res.ok) throw new Error(`Не удалось удалить запись: ${res.status}`)
 }
@@ -30,7 +30,7 @@ export async function createItem(item: string | null, typeValue: string) {
     return response.json()
 }
 
-export async function updateItem(id: string, newType: string): Promise<OneLiteratureItemData> {
+export async function updateItem(id: string, newType: string): Promise<OneLiteratureData> {
     const res = await fetch(`${API_URL}/${id}`, {
         method: "PATCH",
         headers: {

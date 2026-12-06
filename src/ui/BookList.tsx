@@ -1,13 +1,13 @@
 import {useMemo, useState} from "react";
 import {Item} from "./Item.tsx";
-import {createItem, deleteItem, getItems, updateItem} from "../dal/api.ts";
+import {createItem, deleteBook, getItems, updateItem} from "../dal/api.ts";
 import {MessagePopup} from "./MessagePopup.tsx";
 import styles from './BookList.module.css'
 import {Filtration} from "./Filtration.tsx";
 import {
     LITERATURE_TYPE_ORDER,
     DEFAULT_LITERATURE_TYPE,
-    type LiteratureType, type OneLiteratureItemData,
+    type LiteratureType, type OneLiteratureData,
 } from "../constants/literature-types.ts";
 import {DEFAULT_LITERATURE_SORT, LITERATURE_SORT, type LITERATURE_SORT_TYPE} from "../constants/literature-sort.ts";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
@@ -16,7 +16,7 @@ import {BOOKS_KEY} from "../dal/config.ts";
 export function BookList() {
     const queryClient = useQueryClient()
 
-    const [newItemName, setNewItemValue] = useState<string>('');
+    const [newBookName, setNewItemValue] = useState<string>('');
     const [isEmptyValue, setIsEmptyValue] = useState<boolean | null>(null);
     const [typeValue, setTypeValue] = useState<LiteratureType>(DEFAULT_LITERATURE_TYPE);
     const [sortOrGroup, setSortOrGroup] = useState<LITERATURE_SORT_TYPE>(DEFAULT_LITERATURE_SORT);
@@ -26,7 +26,7 @@ export function BookList() {
         queryFn: getItems,
     });
 
-    const sortedItems: OneLiteratureItemData[] = useMemo(() => {
+    const sortedBooks: OneLiteratureData[] = useMemo(() => {
         if (!data) return [];
         const copy = [...data];
 
@@ -51,7 +51,7 @@ export function BookList() {
     }, [data, sortOrGroup]);
 
     const removeMutation = useMutation({
-        mutationFn: deleteItem,
+        mutationFn: deleteBook,
         onSuccess: () => queryClient.invalidateQueries({ queryKey: BOOKS_KEY }),
     })
 
@@ -64,23 +64,17 @@ export function BookList() {
         }
     })
 
-    async function updateItemType(id: string, newType: string): Promise<void> {
-        try {
-            const update = await updateItem(id, newType);
-            setBooks((prev) => {
-                return prev.map((b) => (b.id === id ? update : b))
-            })
-        } catch (e) {
-            console.error(e)
-        }
-    }
+    const updateBookMutation = useMutation({
+        mutationFn: ({id, type}: {id: string, type: LiteratureType})=> updateItem(id, type),
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: BOOKS_KEY })
+    })
 
     return (
         <>
             <MessagePopup isOpen={createMutation.isPending}/>
             <div className="add-form">
                 <input
-                    value={newItemName}
+                    value={newBookName}
                     type="text"
                     placeholder="Название литературы..."
                     className="add-input"
@@ -104,11 +98,11 @@ export function BookList() {
                 </select>
                 <button type="button" className="button add-button"
                         onClick={() => {
-                            if (newItemName === null || newItemName === '') {
+                            if (newBookName === null || newBookName === '') {
                                 setIsEmptyValue(true);
                                 return
                             }
-                            createMutation.mutate({name: newItemName, type: typeValue});
+                            createMutation.mutate({name: newBookName, type: typeValue});
                         }}
                 >
                     Добавить
@@ -126,12 +120,12 @@ export function BookList() {
                 ) : data.length === 0 ? (
                     <div>Литературы нет</div>
                 ) : (
-                    sortedItems.map((item) => (
+                    sortedBooks.map((item) => (
                         <Item
                             itemInfo={item}
                             key={item.id}
                             onRemove={(id) => removeMutation.mutate(id)}
-                            onUpdateItemType={updateItemType}
+                            onUpdateItemType={(id, type)=> updateBookMutation.mutate({id, type})}
                         />
                     ))
                 )}
