@@ -14,10 +14,10 @@ import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {BOOKS_KEY} from "../dal/config.ts";
 
 export function BookList() {
+    const queryClient = useQueryClient()
 
-    const [newItemValue, setNewItemValue] = useState<string>('');
+    const [newItemName, setNewItemValue] = useState<string>('');
     const [isEmptyValue, setIsEmptyValue] = useState<boolean | null>(null);
-    const [isAdding, setIsAdding] = useState<boolean>(false);
     const [typeValue, setTypeValue] = useState<LiteratureType>(DEFAULT_LITERATURE_TYPE);
     const [sortOrGroup, setSortOrGroup] = useState<LITERATURE_SORT_TYPE>(DEFAULT_LITERATURE_SORT);
 
@@ -25,7 +25,6 @@ export function BookList() {
         queryKey: BOOKS_KEY,
         queryFn: getItems,
     });
-    const queryClient = useQueryClient()
 
     const sortedItems: OneLiteratureItemData[] = useMemo(() => {
         if (!data) return [];
@@ -56,24 +55,14 @@ export function BookList() {
         onSuccess: () => queryClient.invalidateQueries({ queryKey: BOOKS_KEY }),
     })
 
-    async function pushItems(item: string | null): Promise<void> {
-        if (isAdding) return;
-
-        setIsAdding(true);
-
-        try {
-            const createdBook = await createItem(item, typeValue);
-
-            setBooks((prevBooks) => {
-                return [...prevBooks, createdBook]
-            });
-
-            setNewItemValue("")
-            setIsEmptyValue(false)
-        } finally {
-            setIsAdding(false);
+    const createMutation = useMutation({
+        mutationFn: ({name, type}: {name: string, type: LiteratureType}) => createItem(name, type),
+        onSuccess: () => {
+            setNewItemValue('');
+            setIsEmptyValue(false);
+            return queryClient.invalidateQueries({ queryKey: BOOKS_KEY })
         }
-    }
+    })
 
     async function updateItemType(id: string, newType: string): Promise<void> {
         try {
@@ -88,10 +77,10 @@ export function BookList() {
 
     return (
         <>
-            <MessagePopup isOpen={isAdding}/>
+            <MessagePopup isOpen={createMutation.isPending}/>
             <div className="add-form">
                 <input
-                    value={newItemValue}
+                    value={newItemName}
                     type="text"
                     placeholder="Название литературы..."
                     className="add-input"
@@ -115,14 +104,14 @@ export function BookList() {
                 </select>
                 <button type="button" className="button add-button"
                         onClick={() => {
-                            if (newItemValue === null || newItemValue === '') {
+                            if (newItemName === null || newItemName === '') {
                                 setIsEmptyValue(true);
                                 return
                             }
-                            pushItems(newItemValue);
+                            createMutation.mutate({name: newItemName, type: typeValue});
                         }}
                 >
-                    Add new item
+                    Добавить
                 </button>
             </div>
             {isEmptyValue ? <div>Введите текст</div> : ''}
