@@ -1,5 +1,6 @@
-import {type LiteratureType, MULTIPLIER_BY_TYPE} from "../constants/literature-types.ts";
+import {type LiteratureType} from "../constants/literature-types.ts";
+import {PIECES_PER_CM_BY_TYPE} from "../constants/pieces-per-cm.ts";
 
 export const calcAmount = (type: LiteratureType, sm: number) => {
-    return MULTIPLIER_BY_TYPE[type] * sm;
+    return PIECES_PER_CM_BY_TYPE[type] * sm;
 }

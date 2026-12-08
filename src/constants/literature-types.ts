@@ -1,5 +1,3 @@
-import {BOOKLET_COUNT, CARD_COUNT} from "./defaultSm.ts";
-
 export type OneLiteratureData = {
     name: string;
     type: LiteratureType;
@@ -22,12 +20,6 @@ export const LITERATURE_TYPE_ORDER: LiteratureType[] =
 
 export const isLiteratureType = (newType: string) => {
     return LITERATURE_TYPE_ORDER.some((type) => type === newType)
-}
-
-export const MULTIPLIER_BY_TYPE: Record<LiteratureType, number> = {
-    [LITERATURE_TYPES.publication]: 0,
-    [LITERATURE_TYPES.card]: CARD_COUNT,
-    [LITERATURE_TYPES.booklet]: BOOKLET_COUNT,
 }
 
 export const DEFAULT_LITERATURE_TYPE: LiteratureType = LITERATURE_TYPES.publication
