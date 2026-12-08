@@ -14,8 +14,8 @@ type Props = {
 };
 
 export function Item({itemInfo, onRemove, onUpdateItemType}: Props) {
-    const [smValue, setSmValue] = useState<string>('');
-    const amount = calcAmount(itemInfo.type, Number(smValue) || 0)
+    const [cmValue, setCmValue] = useState<string>('');
+    const amount = calcAmount(itemInfo.type, Number(cmValue) || 0)
 
     const remove = () => {
         onRemove?.(itemInfo.id)
@@ -53,14 +53,14 @@ export function Item({itemInfo, onRemove, onUpdateItemType}: Props) {
                 itemInfo.type !== LITERATURE_TYPES.publication ?
                     <>
                         <div className="item-row">
-                            <label className="item-label">Размер (sm):</label>
+                            <label className="item-label">Размер (cm):</label>
                             <input
                                 type="number"
                                 placeholder="0"
                                 className="item-control item-input-num"
                                 onChange={(e) => {
-                                    const newSm = e.target.value;
-                                    setSmValue(newSm);
+                                    const newCm = e.target.value;
+                                    setCmValue(newCm);
                                 }}
                             />
                         </div>
@@ -78,8 +78,8 @@ export function Item({itemInfo, onRemove, onUpdateItemType}: Props) {
                                 placeholder="0"
                                 className="item-control item-input-num"
                                 onChange={(e) => {
-                                    const newSm = e.target.value;
-                                    setSmValue(newSm);
+                                    const newCm = e.target.value;
+                                    setCmValue(newCm);
                                 }}
                             />
                         </div>
