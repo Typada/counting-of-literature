@@ -5,13 +5,16 @@ import {MessagePopup} from "./MessagePopup.tsx";
 import styles from './BookList.module.css'
 import {Filtration} from "./Filtration.tsx";
 import {
-    LITERATURE_TYPE_ORDER,
     DEFAULT_LITERATURE_TYPE,
-    type LiteratureType, type OneLiteratureData, type ItemPatch,
+    type ItemPatch,
+    LITERATURE_TYPE_ORDER,
+    type LiteratureType,
+    type OneLiteratureData,
 } from "../constants/literature-types.ts";
 import {DEFAULT_LITERATURE_SORT, LITERATURE_SORT, type LITERATURE_SORT_TYPE} from "../constants/literature-sort.ts";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {BOOKS_KEY} from "../dal/config.ts";
+import AmountTips from "./AmountTips.tsx";
 
 export function BookList() {
     const queryClient = useQueryClient()
@@ -71,7 +74,9 @@ export function BookList() {
 
     return (
         <>
+            <AmountTips/>
             <MessagePopup isOpen={createMutation.isPending}/>
+
             <div className="add-form">
                 <input
                     value={newBookName}

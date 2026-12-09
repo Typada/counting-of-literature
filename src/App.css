@@ -1,43 +1,176 @@
+/* ---------- Форма добавления ---------- */
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  @media (max-width: 640px) {
+    flex-wrap: wrap;
+  }
+}
+
+.add-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--text-h);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+
+  @media (max-width: 640px) {
+    flex-basis: 100%;
+  }
+}
+
+.add-input::placeholder {
+  color: var(--text-muted);
+}
+
+.add-input:focus {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.add-form .item-control {
+  min-width: 150px;
+
+  @media (max-width: 640px) {
+    flex: 1;
+  }
+}
+
+/* Сообщение «Введите текст» сразу после формы */
+.add-form + div:not([class]) {
+  margin: -4px 0 12px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Кнопки ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.add-button {
+  background: var(--accent);
+}
+
+.add-button:hover {
+  background: var(--accent-hover);
+}
+
+.add-button:disabled {
+  background: var(--border-strong);
+  cursor: not-allowed;
+}
+
+.button-remove {
+  margin-top: auto;
+  align-self: flex-end;
+  order: 10;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--danger);
+  background: transparent;
+  border-color: var(--border);
+}
+
+.button-remove:hover {
+  color: #ffffff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.button-remove:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Карточка литературы ---------- */
+
 .item-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 400px;
-  padding: 16px;
-  margin-bottom: 12px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  font-family: system-ui, -apple-system, sans-serif;
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+  height: 100%;
+}
+
+.item-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
 }
 
 .item-header {
+  min-height: 56px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #f1f5f9;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
 }
 
 .item-name {
   font-weight: 600;
   font-size: 16px;
-  color: #1e293b;
+  line-height: 1.35;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
 }
 
 .item-badge {
+  flex-shrink: 0;
   font-size: 12px;
-  padding: 2px 10px;
+  font-weight: 500;
+  padding: 3px 10px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .item-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .item-row {
@@ -47,102 +180,53 @@
   gap: 12px;
 }
 
-.item-label {
-  font-size: 13px;
-  color: #64748b;
+/* Итоговое количество, шт */
+.item-row > div {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-h);
 }
 
+.item-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ---------- Поля ввода / селекты ---------- */
+
 .item-control {
-  padding: 8px 12px;
+  padding: 9px 12px;
   font-size: 14px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background: #f8fafc;
+  color: var(--text-h);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-muted);
   outline: none;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+select.item-control {
+  appearance: none;
+  padding-right: 34px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a746a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.item-control:hover {
+  border-color: var(--border-strong);
 }
 
 .item-control:focus {
-  border-color: #3b82f6;
-  background: #ffffff;
+  border-color: var(--accent);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .item-input-num {
-  width: 100px;
+  width: 110px;
   text-align: right;
-}
-
-.add-form {
-  display: flex;
-  gap: 8px;
-  max-width: 400px;
-  margin-bottom: 16px;
-  font-family: system-ui, -apple-system, sans-serif;
-}
-
-.add-input {
-  flex: 1;
-  padding: 9px 12px;
-  font-size: 14px;
-  color: #1e293b;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.add-input::placeholder {
-  color: #94a3b8;
-}
-
-.add-input:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-}
-
-.button {
-  padding: 9px 16px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #ffffff;
-  background: #3b82f6;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.15s, transform 0.1s;
-}
-
-.button-remove {
-  background: #ff0000;
-}
-
-.button-remove:hover {
-  background: #ff0000;
-}
-
-.button-remove:active {
-  border-color: #3b82f6;
-}
-
-.button-remove:disabled {
-  background: #ffffff;
-}
-
-.add-button {
-  background: #3b82f6;
-}
-
-.add-button:hover {
-  background: #2563eb;
-}
-
-.add-button:active {
-  transform: scale(0.98);
-}
-
-.add-button:disabled {
-  background: #94a3b8;
-  cursor: not-allowed;
+  font-variant-numeric: tabular-nums;
 }
