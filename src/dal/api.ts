@@ -30,15 +30,13 @@ export async function createItem(item: string | null, typeValue: string) {
     return response.json()
 }
 
-export async function updateItem(id: string, newType: string): Promise<OneLiteratureData> {
+export async function updateItem(id: string, patch: Partial<Omit<OneLiteratureData, 'id'>>): Promise<OneLiteratureData> {
     const res = await fetch(`${API_URL}/${id}`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-            type: newType
-        })
+        body: JSON.stringify(patch)
     })
     if (!res.ok) throw new Error(`Не удалось обновить статус у публикации с таким id ${id}: ${res.status}`)
     return res.json()

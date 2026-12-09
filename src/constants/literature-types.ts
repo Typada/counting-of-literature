@@ -2,7 +2,9 @@ export type OneLiteratureData = {
     name: string;
     type: LiteratureType;
     id: string,
-    createdAt: string
+    createdAt: string,
+    stackHeightCm?: number,
+    quantity?: number,
 };
 
 export const LITERATURE_TYPES = {

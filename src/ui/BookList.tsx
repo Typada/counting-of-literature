@@ -52,21 +52,21 @@ export function BookList() {
 
     const removeMutation = useMutation({
         mutationFn: deleteBook,
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: BOOKS_KEY }),
+        onSuccess: () => queryClient.invalidateQueries({queryKey: BOOKS_KEY}),
     })
 
     const createMutation = useMutation({
-        mutationFn: ({name, type}: {name: string, type: LiteratureType}) => createItem(name, type),
+        mutationFn: ({name, type}: { name: string, type: LiteratureType }) => createItem(name, type),
         onSuccess: () => {
             setNewItemValue('');
             setIsEmptyValue(false);
-            return queryClient.invalidateQueries({ queryKey: BOOKS_KEY })
+            return queryClient.invalidateQueries({queryKey: BOOKS_KEY})
         }
     })
 
     const updateBookMutation = useMutation({
-        mutationFn: ({id, type}: {id: string, type: LiteratureType})=> updateItem(id, type),
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: BOOKS_KEY })
+        mutationFn: ({id, patch}: { id: string, patch: Partial<Omit<OneLiteratureData, 'id'>> }) => updateItem(id, patch),
+        onSuccess: () => queryClient.invalidateQueries({queryKey: BOOKS_KEY})
     })
 
     return (
@@ -125,7 +125,7 @@ export function BookList() {
                             itemInfo={item}
                             key={item.id}
                             onRemove={(id) => removeMutation.mutate(id)}
-                            onUpdateItemType={(id, type)=> updateBookMutation.mutate({id, type})}
+                            onUpdateItemType={(id, type) => updateBookMutation.mutate({id, patch: {type}})}
                         />
                     ))
                 )}
