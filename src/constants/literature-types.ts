@@ -3,9 +3,10 @@ export type OneLiteratureData = {
     type: LiteratureType;
     id: string,
     createdAt: string,
-    stackHeightCm?: number,
-    quantity?: number,
+    stackOrQuantity?: number
 };
+
+export type ItemPatch = Partial<Omit<OneLiteratureData, 'id'>>
 
 export const LITERATURE_TYPES = {
     publication: 'Публикация',
@@ -20,7 +21,7 @@ export const LITERATURE_TYPE_ORDER: LiteratureType[] =
     Object.values(LITERATURE_TYPES)
 
 
-export const isLiteratureType = (newType: string) => {
+export const isLiteratureType = (newType: string): newType is LiteratureType => {
     return LITERATURE_TYPE_ORDER.some((type) => type === newType)
 }
 

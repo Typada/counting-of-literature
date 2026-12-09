@@ -1,5 +1,5 @@
 import {API_URL} from "./config.ts";
-import type {OneLiteratureData} from "../constants/literature-types.ts";
+import type {ItemPatch, OneLiteratureData} from "../constants/literature-types.ts";
 
 export async function getItems(): Promise<OneLiteratureData[]> {
     const res = await fetch(API_URL)
@@ -30,7 +30,7 @@ export async function createItem(item: string | null, typeValue: string) {
     return response.json()
 }
 
-export async function updateItem(id: string, patch: Partial<Omit<OneLiteratureData, 'id'>>): Promise<OneLiteratureData> {
+export async function updateItem(id: string, patch: ItemPatch): Promise<OneLiteratureData> {
     const res = await fetch(`${API_URL}/${id}`, {
         method: "PATCH",
         headers: {

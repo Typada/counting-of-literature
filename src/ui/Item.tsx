@@ -1,8 +1,8 @@
 import {useState} from "react";
 import {
-    isLiteratureType,
+    isLiteratureType, type ItemPatch,
     LITERATURE_TYPE_ORDER,
-    LITERATURE_TYPES, type LiteratureType,
+    LITERATURE_TYPES,
     type OneLiteratureData
 } from "../constants/literature-types.ts";
 import {calcAmount} from "../utils/calcAmount.ts";
@@ -10,11 +10,13 @@ import {calcAmount} from "../utils/calcAmount.ts";
 type Props = {
     itemInfo: OneLiteratureData;
     onRemove: (id: string) => void
-    onUpdateItemType: (id: string, newType: LiteratureType) => void
+    onUpdate: (id: string, patch: ItemPatch) => void
 };
 
-export function Item({itemInfo, onRemove, onUpdateItemType}: Props) {
-    const [cmValue, setCmValue] = useState<string>('');
+export function Item({itemInfo, onRemove, onUpdate}: Props) {
+    const isPublication = itemInfo.type === LITERATURE_TYPES.publication
+
+    const [cmValue, setCmValue] = useState<string>(itemInfo.stackOrQuantity?.toString() ?? '');
     const amount = calcAmount(itemInfo.type, Number(cmValue) || 0)
 
     const remove = () => {
@@ -38,7 +40,9 @@ export function Item({itemInfo, onRemove, onUpdateItemType}: Props) {
                         value={itemInfo.type}
                         onChange={(e) => {
                             const next = e.target.value;
-                            if(isLiteratureType(next)) onUpdateItemType(itemInfo.id, next as LiteratureType)
+                            if (isLiteratureType(next)) {
+                                onUpdate(itemInfo.id, {type: next})
+                            }
                         }}
 
                 >
@@ -50,11 +54,40 @@ export function Item({itemInfo, onRemove, onUpdateItemType}: Props) {
                 </select>
             </div>
             {
-                itemInfo.type !== LITERATURE_TYPES.publication ?
+                !isPublication ?
                     <>
                         <div className="item-row">
-                            <label className="item-label">Размер (cm):</label>
+                            <label className="item-label">{isPublication ? 'Кол-во' : 'Размер (cm):'}</label>
                             <input
+                                type="number"
+                                min={0}
+                                placeholder="0"
+                                className="item-control item-input-num"
+                                value={cmValue}
+                                onChange={(e) => setCmValue(e.target.value)}
+                                onBlur={() => {
+                                    if (cmValue === '') return
+                                    const num = Number(cmValue)
+                                    if (Number.isNaN(num) || num === itemInfo.stackOrQuantity) return
+                                    onUpdate(itemInfo.id, {stackOrQuantity: num})
+                                }}
+                            />
+                        </div>
+
+                        {!isPublication && (
+                            <div className="item-row">
+                                <label className="item-label">Итог - шт</label>
+                                <div>{amount}</div>
+                            </div>
+                        )}
+                    </>
+                    :
+                    <>
+                        <div className="item-row">
+                            <label className="item-label">Кол-во</label>
+                            <input
+                                value={cmValue}
+                                min={0}
                                 type="number"
                                 placeholder="0"
                                 className="item-control item-input-num"
@@ -62,24 +95,11 @@ export function Item({itemInfo, onRemove, onUpdateItemType}: Props) {
                                     const newCm = e.target.value;
                                     setCmValue(newCm);
                                 }}
-                            />
-                        </div>
-                        <div className="item-row">
-                            <label className="item-label">Итог - шт</label>
-                            <div>{amount}</div>
-                        </div>
-                    </>
-                    :
-                    <>
-                        <div className="item-row">
-                            <label className="item-label">Кол-во</label>
-                            <input
-                                type="number"
-                                placeholder="0"
-                                className="item-control item-input-num"
-                                onChange={(e) => {
-                                    const newCm = e.target.value;
-                                    setCmValue(newCm);
+                                onBlur={() => {
+                                    if (cmValue === '') return
+                                    const num = Number(cmValue)
+                                    if (Number.isNaN(num) || num === itemInfo.stackOrQuantity) return
+                                    onUpdate(itemInfo.id, {stackOrQuantity: num});
                                 }}
                             />
                         </div>

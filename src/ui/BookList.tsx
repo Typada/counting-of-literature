@@ -7,7 +7,7 @@ import {Filtration} from "./Filtration.tsx";
 import {
     LITERATURE_TYPE_ORDER,
     DEFAULT_LITERATURE_TYPE,
-    type LiteratureType, type OneLiteratureData,
+    type LiteratureType, type OneLiteratureData, type ItemPatch,
 } from "../constants/literature-types.ts";
 import {DEFAULT_LITERATURE_SORT, LITERATURE_SORT, type LITERATURE_SORT_TYPE} from "../constants/literature-sort.ts";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
@@ -65,7 +65,7 @@ export function BookList() {
     })
 
     const updateBookMutation = useMutation({
-        mutationFn: ({id, patch}: { id: string, patch: Partial<Omit<OneLiteratureData, 'id'>> }) => updateItem(id, patch),
+        mutationFn: ({id, patch}: { id: string, patch: ItemPatch }) => updateItem(id, patch),
         onSuccess: () => queryClient.invalidateQueries({queryKey: BOOKS_KEY})
     })
 
@@ -123,9 +123,9 @@ export function BookList() {
                     sortedBooks.map((item) => (
                         <Item
                             itemInfo={item}
-                            key={item.id}
+                            key={`${item.id}-${item.type}`}
                             onRemove={(id) => removeMutation.mutate(id)}
-                            onUpdateItemType={(id, type) => updateBookMutation.mutate({id, patch: {type}})}
+                            onUpdate={(id, patch: ItemPatch) => updateBookMutation.mutate({id, patch})}
                         />
                     ))
                 )}

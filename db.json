@@ -28,7 +28,8 @@
       "name": "Мир во всем мире - возможно ли такое",
       "type": "Визитка",
       "createdAt": "2026-12-04T12:07:20.027Z",
-      "id": "ijjuzSfOdPE"
+      "id": "ijjuzSfOdPE",
+      "stackOrQuantity": 3
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
