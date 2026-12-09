@@ -5,9 +5,9 @@ import {
     LITERATURE_TYPE_ORDER,
     LITERATURE_TYPES,
     type OneLiteratureData
-} from "../constants/literature-types.ts";
-import {calcAmount} from "../utils/calcAmount.ts";
-import {AcceptRemoveModal} from "./AcceptRemoveModal.tsx";
+} from "../../constants/literature-types.ts";
+import {calcAmount} from "../../utils/calcAmount.ts";
+import {AcceptRemoveModal} from "../modals-and-popup/AcceptRemoveModal.tsx";
 
 type Props = {
     itemInfo: OneLiteratureData;

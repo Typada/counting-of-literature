@@ -1,20 +1,20 @@
 import {useMemo, useState} from "react";
 import {Item} from "./Item.tsx";
-import {createItem, deleteBook, getItems, updateItem} from "../dal/api.ts";
-import {MessagePopup} from "./MessagePopup.tsx";
+import {createItem, deleteBook, getItems, updateItem} from "../../dal/api.ts";
+import {MessagePopup} from "../modals-and-popup/MessagePopup.tsx";
 import styles from './BookList.module.css'
-import {Filtration} from "./Filtration.tsx";
+import {Filtration} from "../Filtration.tsx";
 import {
     DEFAULT_LITERATURE_TYPE,
     type ItemPatch,
     LITERATURE_TYPE_ORDER,
     type LiteratureType,
     type OneLiteratureData,
-} from "../constants/literature-types.ts";
-import {DEFAULT_LITERATURE_SORT, LITERATURE_SORT, type LITERATURE_SORT_TYPE} from "../constants/literature-sort.ts";
+} from "../../constants/literature-types.ts";
+import {DEFAULT_LITERATURE_SORT, LITERATURE_SORT, type LITERATURE_SORT_TYPE} from "../../constants/literature-sort.ts";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {BOOKS_KEY} from "../dal/config.ts";
-import AmountTips from "./AmountTips.tsx";
+import {BOOKS_KEY} from "../../dal/config.ts";
+import AmountTips from "../AmountTips.tsx";
 
 export function BookList() {
     const queryClient = useQueryClient()

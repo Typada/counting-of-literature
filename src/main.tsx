@@ -1,7 +1,7 @@
 import {createRoot} from 'react-dom/client'
 import './App.css'
 import './index.css'
-import {BookList} from "./ui/BookList.tsx";
+import {BookList} from "./ui/cards-and-list/BookList.tsx";
 import {
     QueryClientProvider,
     QueryClient
