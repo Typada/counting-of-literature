@@ -98,7 +98,6 @@
 .button-remove {
   margin-top: auto;
   align-self: flex-end;
-  order: 10;
   padding: 6px 12px;
   font-size: 13px;
   font-weight: 500;

@@ -30,6 +30,13 @@
       "createdAt": "2026-12-04T12:07:20.027Z",
       "id": "ijjuzSfOdPE",
       "stackOrQuantity": 3
+    },
+    {
+      "name": "testiks",
+      "type": "Публикация",
+      "createdAt": "2026-12-09T14:19:44.805Z",
+      "id": "4eK19ZmQT1c",
+      "stackOrQuantity": 22223
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
