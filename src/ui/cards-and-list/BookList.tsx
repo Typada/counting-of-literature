@@ -1,6 +1,6 @@
 import {useMemo, useState} from "react";
 import {Item} from "./Item.tsx";
-import {createItem, deleteBook, getItems, updateItem} from "../../dal/api.ts";
+import {createItem, deleteBook, getItems, updateItem} from "../../dal/api-fake.ts";
 import {MessagePopup} from "../modals-and-popup/MessagePopup.tsx";
 import styles from './BookList.module.css'
 import {Filtration} from "../Filtration.tsx";
