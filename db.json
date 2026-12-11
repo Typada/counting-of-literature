@@ -4,33 +4,36 @@
       "name": "U-09",
       "type": "Визитка",
       "createdAt": "2026-12-02T12:45:39.559Z",
-      "id": "t00PGhRIiAc"
+      "id": "t00PGhRIiAc",
+      "stackOrQuantity": 2
     },
     {
       "name": "U-10",
       "type": "Визитка",
       "createdAt": "2026-12-02T12:46:54.642Z",
-      "id": "GVYXZo-wT_U"
+      "id": "GVYXZo-wT_U",
+      "stackOrQuantity": 1
     },
     {
       "name": "Что для вас Библия",
       "type": "Буклет",
       "createdAt": "2026-12-02T12:47:54.359Z",
-      "id": "lvp09ynjmi8"
+      "id": "lvp09ynjmi8",
+      "stackOrQuantity": 3
     },
     {
       "name": "Что ",
       "type": "Визитка",
       "createdAt": "2026-12-02T12:48:10.825Z",
       "id": "qeG8zsiwnkQ",
-      "stackOrQuantity": 1.3
+      "stackOrQuantity": 331.3
     },
     {
       "name": "Мир во всем мире - возможно ли такое",
-      "type": "Публикация",
+      "type": "Визитка",
       "createdAt": "2026-12-04T12:07:20.027Z",
       "id": "ijjuzSfOdPE",
-      "stackOrQuantity": 3
+      "stackOrQuantity": 33
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
