@@ -10,10 +10,10 @@ export type ItemPatch = Partial<Omit<OneLiteratureData, 'id'>>
 
 export const LITERATURE_TYPES = {
     publication: 'Публикация',
+    happyLiveForever: 'Радуйтесь',
+    goodNews: 'Добрая весть',
     card: 'Визитка',
     booklet: 'Буклет',
-    goodNews: 'Добрая весть',
-    happyLiveForever: 'Радуйтесь',
     stackOfCards: 'Пачка визиток',
     stackOfCardsForPreach: 'Пачка карточек для служения',
 } as const
