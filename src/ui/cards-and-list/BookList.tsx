@@ -10,7 +10,7 @@ import {
     type ItemPatch,
     LITERATURE_TYPE_ORDER,
     type LiteratureType,
-    type OneLiteratureData,
+    type OneLiteratureData, SELECTABLE_LITERATURE_TYPES,
 } from "../../constants/literature-types.ts";
 import {DEFAULT_LITERATURE_SORT, LITERATURE_SORT, type LITERATURE_SORT_TYPE} from "../../constants/literature-sort.ts";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
@@ -97,7 +97,7 @@ export function BookList() {
 
                 >
                     {
-                        LITERATURE_TYPE_ORDER.map((type) => (
+                        SELECTABLE_LITERATURE_TYPES.map((type) => (
                             <option key={type} value={type}>{type}</option>
                         ))
                     }

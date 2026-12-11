@@ -12,6 +12,10 @@ export const LITERATURE_TYPES = {
     publication: 'Публикация',
     card: 'Визитка',
     booklet: 'Буклет',
+    goodNews: 'Добрая весть',
+    happyLiveForever: 'Радуйтесь',
+    stackOfCards: 'Пачка визиток',
+    stackOfCardsForPreach: 'Пачка карточек для служения',
 } as const
 
 export type LiteratureType =
@@ -19,6 +23,14 @@ export type LiteratureType =
 
 export const LITERATURE_TYPE_ORDER: LiteratureType[] =
     Object.values(LITERATURE_TYPES)
+
+export const SELECTABLE_LITERATURE_TYPES: readonly LiteratureType[] = [
+    LITERATURE_TYPES.publication,
+    LITERATURE_TYPES.card,
+    LITERATURE_TYPES.booklet,
+    LITERATURE_TYPES.goodNews,
+    LITERATURE_TYPES.happyLiveForever,
+]
 
 
 export const isLiteratureType = (newType: string): newType is LiteratureType => {

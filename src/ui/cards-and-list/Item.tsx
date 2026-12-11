@@ -2,9 +2,8 @@ import {useState} from "react";
 import {
     isLiteratureType,
     type ItemPatch,
-    LITERATURE_TYPE_ORDER,
     LITERATURE_TYPES,
-    type OneLiteratureData
+    type OneLiteratureData, SELECTABLE_LITERATURE_TYPES
 } from "../../constants/literature-types.ts";
 import {calcAmount} from "../../utils/calcAmount.ts";
 import {AcceptRemoveModal} from "../modals-and-popup/AcceptRemoveModal.tsx";
@@ -54,9 +53,9 @@ export function Item({itemInfo, onRemove, onUpdate}: Props) {
 
                     >
                         {
-                            LITERATURE_TYPE_ORDER.map((type) => (
-                                <option key={type} value={type}>{type}</option>
-                            ))
+                            SELECTABLE_LITERATURE_TYPES.map((type) => (
+                                    <option key={type} value={type}>{type}</option>
+                                ))
                         }
                     </select>
                 </div>

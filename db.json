@@ -34,6 +34,20 @@
       "createdAt": "2026-12-04T12:07:20.027Z",
       "id": "ijjuzSfOdPE",
       "stackOrQuantity": 4.5
+    },
+    {
+      "name": "Добрая весть",
+      "type": "Добрая весть",
+      "createdAt": "2026-12-11T14:55:48.878Z",
+      "id": "Q36poDXa_AY",
+      "stackOrQuantity": 12
+    },
+    {
+      "name": "Радуйтесь жизни сейчас и вечно",
+      "type": "Радуйтесь",
+      "createdAt": "2026-12-11T14:58:36.361Z",
+      "id": "XMvKMO1Gf4o",
+      "stackOrQuantity": 12.4
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
