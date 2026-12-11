@@ -33,7 +33,7 @@
       "type": "Визитка",
       "createdAt": "2026-12-04T12:07:20.027Z",
       "id": "ijjuzSfOdPE",
-      "stackOrQuantity": 33
+      "stackOrQuantity": 4.5
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

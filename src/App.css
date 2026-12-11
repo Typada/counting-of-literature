@@ -229,3 +229,73 @@ select.item-control {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- Раскладка: контент слева, калькулятор справа ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 16px;
+  }
+
+  /* Планшеты и телефоны: одна колонка, калькулятор под списком */
+  @media (max-width: 768px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.layout__content {
+  min-width: 0;
+}
+
+.layout__aside {
+  position: sticky;
+  top: 16px;
+
+  @media (max-width: 768px) {
+    position: fixed;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+/* ---------- Кнопка открытия калькулятора (только мобилка) ---------- */
+
+.mobile-calc-open {
+  display: none;
+
+  @media (max-width: 768px) {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 56px;
+    height: 56px;
+    padding: 0 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--accent);
+    border: none;
+    border-radius: 999px;
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.1s;
+  }
+}
+
+.mobile-calc-open:hover {
+  background: var(--accent-hover);
+}
+
+.mobile-calc-open:active {
+  transform: scale(0.95);
+}

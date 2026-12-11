@@ -7,11 +7,20 @@ import {
     QueryClient
 } from "@tanstack/react-query";
 
+import {Calculator} from "./ui/cards-and-list/calculator/Calculator.tsx";
+
 const queryClient = new QueryClient()
 
 createRoot(document.getElementById('root')!).render(
     <QueryClientProvider client={queryClient}>
-        <BookList/>
+        <div className="layout">
+            <main className="layout__content">
+                <BookList/>
+            </main>
+            <aside className="layout__aside">
+                <Calculator/>
+            </aside>
+        </div>
     </QueryClientProvider>
 )
 
