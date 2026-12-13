@@ -6,17 +6,24 @@ import {
 } from "../../../constants/literature-types.ts";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {BOOKS_KEY} from "../../../dal/config.ts";
-import {deleteBook, getItems, updateItem} from "../../../dal/api.ts";
+import {createItem, deleteBook, getItems, updateItem} from "../../../dal/api.ts";
 import {useMemo} from "react";
 import {LITERATURE_SORT, type LITERATURE_SORT_TYPE} from "../../../constants/literature-sort.ts";
 
-export function useBooks(sortOrGroup: LITERATURE_SORT_TYPE) {
+export function useBooks(sortOrGroup?: LITERATURE_SORT_TYPE) {
     const queryClient = useQueryClient()
 
     const {isPending, isError, data} = useQuery({
         queryKey: BOOKS_KEY,
         queryFn: getItems,
     });
+
+    const createMutation = useMutation({
+        mutationFn: ({name, type}: { name: string, type: LiteratureType }) => createItem(name, type),
+        onSuccess: () => {
+            return queryClient.invalidateQueries({queryKey: BOOKS_KEY})
+        }
+    })
 
     const sortedBooks: OneLiteratureData[] = useMemo(() => {
         if (!data) return [];
@@ -53,11 +60,12 @@ export function useBooks(sortOrGroup: LITERATURE_SORT_TYPE) {
     })
 
     return {
-        isPending,
-        isError,
+        isPendingBooks: isPending,
+        isErrorBooks: isError,
+        isPendingCreate: createMutation.isPending,
         data: sortedBooks,
-        queryClient,
         remove: (id: string) => removeMutation.mutate(id),
-        update: (id: string, patch: ItemPatch) => updateBookMutation.mutate({ id, patch }),
-    }
+        update: (id: string, patch: ItemPatch) => updateBookMutation.mutate({id, patch}),
+        create: (name: string, type: LiteratureType) => createMutation.mutate({name, type})
+}
 }
