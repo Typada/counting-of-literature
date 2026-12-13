@@ -48,6 +48,63 @@
       "createdAt": "2026-12-11T14:58:36.361Z",
       "id": "XMvKMO1Gf4o",
       "stackOrQuantity": 12.4
+    },
+    {
+      "name": "Сторожевая 18г",
+      "type": "Публикация",
+      "createdAt": "2026-12-11T15:22:39.495Z",
+      "id": "Zqm26wr9Hn0"
+    },
+    {
+      "name": "Сторожевая 19г",
+      "type": "Публикация",
+      "createdAt": "2026-12-11T15:22:46.828Z",
+      "id": "tErexoS0ks8"
+    },
+    {
+      "name": "Сторожевая 20г",
+      "type": "Публикация",
+      "createdAt": "2026-12-11T15:22:51.961Z",
+      "id": "sjLkUzO_2vE"
+    },
+    {
+      "name": "Сторожевая 21",
+      "type": "Публикация",
+      "createdAt": "2026-12-11T15:22:56.245Z",
+      "id": "1L2Yl1ziRVo"
+    },
+    {
+      "name": "Сторожевая 22г",
+      "type": "Публикация",
+      "createdAt": "2026-12-11T15:23:03.261Z",
+      "id": "nnhe9tDTOpo"
+    },
+    {
+      "name": "Сторожевая 23г",
+      "type": "Публикация",
+      "createdAt": "2026-12-11T15:23:06.928Z",
+      "id": "bNDooB78q8g"
+    },
+    {
+      "name": "Сторожевая 24г",
+      "type": "Публикация",
+      "createdAt": "2026-12-11T15:23:10.378Z",
+      "id": "J2M4iEkKwbg",
+      "stackOrQuantity": 4
+    },
+    {
+      "name": "Сторожевая 25г",
+      "type": "Публикация",
+      "createdAt": "2026-12-11T15:23:13.444Z",
+      "id": "JgqyVXcUn-Y",
+      "stackOrQuantity": 3
+    },
+    {
+      "name": "Сторожевая 26г",
+      "type": "Публикация",
+      "createdAt": "2026-12-11T15:23:18.061Z",
+      "id": "mwwIk1Nt17M",
+      "stackOrQuantity": 2
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

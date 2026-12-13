@@ -1,6 +1,6 @@
-import {useMemo, useState} from "react";
+import {useState} from "react";
 import {Item} from "./Item.tsx";
-import {createItem, deleteBook, getItems, updateItem} from "../../dal/api.ts";
+import {createItem} from "../../dal/api.ts";
 // import {createItem, deleteBook, getItems, updateItem} from "../../dal/api-fake.ts";
 import {MessagePopup} from "../modals-and-popup/MessagePopup.tsx";
 import styles from './BookList.module.css'
@@ -8,56 +8,21 @@ import {Filtration} from "../Filtration.tsx";
 import {
     DEFAULT_LITERATURE_TYPE,
     type ItemPatch,
-    LITERATURE_TYPE_ORDER,
     type LiteratureType,
-    type OneLiteratureData, SELECTABLE_LITERATURE_TYPES,
+    SELECTABLE_LITERATURE_TYPES,
 } from "../../constants/literature-types.ts";
-import {DEFAULT_LITERATURE_SORT, LITERATURE_SORT, type LITERATURE_SORT_TYPE} from "../../constants/literature-sort.ts";
-import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {DEFAULT_LITERATURE_SORT, type LITERATURE_SORT_TYPE} from "../../constants/literature-sort.ts";
+import {useMutation} from "@tanstack/react-query";
 import {BOOKS_KEY} from "../../dal/config.ts";
 import AmountTips from "../AmountTips.tsx";
+import {useBooks} from "./hooks/useBooks.tsx";
 
 export function BookList() {
-    const queryClient = useQueryClient()
-
     const [newBookName, setNewItemValue] = useState<string>('');
     const [isEmptyValue, setIsEmptyValue] = useState<boolean | null>(null);
     const [typeValue, setTypeValue] = useState<LiteratureType>(DEFAULT_LITERATURE_TYPE);
     const [sortOrGroup, setSortOrGroup] = useState<LITERATURE_SORT_TYPE>(DEFAULT_LITERATURE_SORT);
-
-    const {isPending, isError, data} = useQuery({
-        queryKey: BOOKS_KEY,
-        queryFn: getItems,
-    });
-
-    const sortedBooks: OneLiteratureData[] = useMemo(() => {
-        if (!data) return [];
-        const copy = [...data];
-
-        if (sortOrGroup === LITERATURE_SORT.named) {
-            return copy.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
-        }
-
-        if (sortOrGroup === LITERATURE_SORT.group) {
-            const rank = (type: LiteratureType) => {
-                const index = LITERATURE_TYPE_ORDER.indexOf(type)
-                return index === -1 ? LITERATURE_TYPE_ORDER.length : index
-            }
-            return copy.sort((a, b) => rank(a.type) - rank(b.type))
-        }
-
-        // По умолчанию: "Date" (от новых к старым)
-        return copy.sort((a, b) => {
-            const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
-            const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
-            return timeB - timeA;
-        });
-    }, [data, sortOrGroup]);
-
-    const removeMutation = useMutation({
-        mutationFn: deleteBook,
-        onSuccess: () => queryClient.invalidateQueries({queryKey: BOOKS_KEY}),
-    })
+    const {data, isPending, isError, remove, update, queryClient} = useBooks(sortOrGroup);
 
     const createMutation = useMutation({
         mutationFn: ({name, type}: { name: string, type: LiteratureType }) => createItem(name, type),
@@ -66,11 +31,6 @@ export function BookList() {
             setIsEmptyValue(false);
             return queryClient.invalidateQueries({queryKey: BOOKS_KEY})
         }
-    })
-
-    const updateBookMutation = useMutation({
-        mutationFn: ({id, patch}: { id: string, patch: ItemPatch }) => updateItem(id, patch),
-        onSuccess: () => queryClient.invalidateQueries({queryKey: BOOKS_KEY})
     })
 
     return (
@@ -126,12 +86,12 @@ export function BookList() {
                 ) : data.length === 0 ? (
                     <div>Литературы нет</div>
                 ) : (
-                    sortedBooks.map((item) => (
+                    data.map((item) => (
                         <Item
                             itemInfo={item}
                             key={`${item.id}-${item.type}`}
-                            onRemove={(id) => removeMutation.mutate(id)}
-                            onUpdate={(id, patch: ItemPatch) => updateBookMutation.mutate({id, patch})}
+                            onRemove={(id) => remove(id)}
+                            onUpdate={(id, patch: ItemPatch) => update(id, patch)}
                         />
                     ))
                 )}
