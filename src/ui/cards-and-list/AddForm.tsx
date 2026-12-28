@@ -7,29 +7,43 @@ import {useState} from "react";
 import {useBooks} from "./hooks/useBooks.tsx";
 
 export function AddForm() {
-    const [newBookName, setNewItemValue] = useState<string>('');
-    const [typeValue, setTypeValue] = useState<LiteratureType>(DEFAULT_LITERATURE_TYPE);
-    const {create} = useBooks();
-    const [isEmptyValue, setIsEmptyValue] = useState<boolean | null>(null);
+    const [name, setName] = useState<string>('');
+    const [itemType, setItemType] = useState<LiteratureType>(DEFAULT_LITERATURE_TYPE);
+    const [isEmptyError, setIsEmptyError] = useState<boolean>(false)
+    const {create, isPendingCreate} = useBooks();
+
+    const submit = () => {
+        const trimmed = name.trim()
+        if (trimmed === '') {
+            setIsEmptyError(true)
+            return
+        }
+        create(trimmed, itemType)
+        setName('')
+    }
 
     return (
-        <>
-            {isEmptyValue ? <div>Введите текст</div> : ''}
+        <form onSubmit={(e) => {
+            e.preventDefault()
+            submit()
+        }}>
+            {isEmptyError && <div>Введите текст</div>}
+
             <div className="add-form">
                 <input
-                    value={newBookName}
+                    value={name}
                     type="text"
                     placeholder="Название литературы..."
                     className="add-input"
                     onChange={(e) => {
                         const newVal = e.target.value;
-                        setNewItemValue(newVal);
+                        setName(newVal);
                     }}
                 />
                 <select className="item-control"
-                        value={typeValue}
+                        value={itemType}
                         onChange={(e) => {
-                            setTypeValue(e.target.value as LiteratureType)
+                            setItemType(e.target.value as LiteratureType)
                         }}
 
                 >
@@ -39,18 +53,10 @@ export function AddForm() {
                         ))
                     }
                 </select>
-                <button type="button" className="button add-button"
-                        onClick={() => {
-                            if (newBookName === null || newBookName === '') {
-                                setIsEmptyValue(true);
-                                return
-                            }
-                            create(newBookName, typeValue);
-                        }}
-                >
+                <button type="submit" className="button add-button" disabled={isPendingCreate}>
                     Добавить
                 </button>
             </div>
-        </>
+        </form>
     )
 }

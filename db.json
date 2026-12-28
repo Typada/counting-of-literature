@@ -59,7 +59,8 @@
       "name": "Сторожевая 19г",
       "type": "Публикация",
       "createdAt": "2026-12-11T15:22:46.828Z",
-      "id": "tErexoS0ks8"
+      "id": "tErexoS0ks8",
+      "stackOrQuantity": 6
     },
     {
       "name": "Сторожевая 20г",
@@ -97,7 +98,7 @@
       "type": "Публикация",
       "createdAt": "2026-12-11T15:23:13.444Z",
       "id": "JgqyVXcUn-Y",
-      "stackOrQuantity": 3
+      "stackOrQuantity": 22
     },
     {
       "name": "Сторожевая 26г",
