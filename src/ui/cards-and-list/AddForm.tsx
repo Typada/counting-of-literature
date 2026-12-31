@@ -1,50 +1,38 @@
 import {
-    DEFAULT_LITERATURE_TYPE,
-    type LiteratureType,
     SELECTABLE_LITERATURE_TYPES
 } from "../../constants/literature-types.ts";
-import {useState} from "react";
 import {useBooks} from "./hooks/useBooks.tsx";
+import {useForm} from "react-hook-form";
+import {type AddItemForm, addItemSchema} from "../../constants/schemas/addItemSchema.ts";
+import {zodResolver} from "@hookform/resolvers/zod";
 
 export function AddForm() {
-    const [name, setName] = useState<string>('');
-    const [itemType, setItemType] = useState<LiteratureType>(DEFAULT_LITERATURE_TYPE);
-    const [isEmptyError, setIsEmptyError] = useState<boolean>(false)
-    const {create, isPendingCreate} = useBooks();
+    const {create, isPendingCreate, isErrorCreate} = useBooks();
+    const {register, handleSubmit, reset,  formState: {errors}} = useForm<AddItemForm>({
+        resolver: zodResolver(addItemSchema)
+    })
 
-    const submit = () => {
-        const trimmed = name.trim()
-        if (trimmed === '') {
-            setIsEmptyError(true)
-            return
-        }
-        create(trimmed, itemType)
-        setName('')
+
+    const onSubmit = (data: AddItemForm) => {
+        create(data.name, data.type, () => reset())
     }
 
     return (
-        <form onSubmit={(e) => {
-            e.preventDefault()
-            submit()
-        }}>
-            {isEmptyError && <div>Введите текст</div>}
+        <form onSubmit={handleSubmit(onSubmit)}>
+
+            {errors.name && <div>{errors.name.message}</div>}
+            {isErrorCreate && <div>Не удалось добавить публикацию. Пожалуйста попробуйте позже</div>}
 
             <div className="add-form">
                 <input
-                    value={name}
+                    {...register('name')}
                     type="text"
                     placeholder="Название литературы..."
                     className="add-input"
-                    onChange={(e) => {
-                        const newVal = e.target.value;
-                        setName(newVal);
-                    }}
                 />
                 <select className="item-control"
-                        value={itemType}
-                        onChange={(e) => {
-                            setItemType(e.target.value as LiteratureType)
-                        }}
+                        {...register('type')}
+
 
                 >
                     {

@@ -63,9 +63,10 @@ export function useBooks(sortOrGroup?: LITERATURE_SORT_TYPE) {
         isPendingBooks: isPending,
         isErrorBooks: isError,
         isPendingCreate: createMutation.isPending,
+        isErrorCreate: createMutation.isError,
         data: sortedBooks,
         remove: (id: string) => removeMutation.mutate(id),
         update: (id: string, patch: ItemPatch) => updateBookMutation.mutate({id, patch}),
-        create: (name: string, type: LiteratureType) => createMutation.mutate({name, type})
+        create: (name: string, type: LiteratureType, onSuccess: ()=> void) => createMutation.mutate({name, type}, {onSuccess})
 }
 }

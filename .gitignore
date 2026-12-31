@@ -13,6 +13,7 @@ dist-ssr
 *.local
 .env
 pnpm-lock.yaml
+Дорожная карта_ React-разработчик.html
 
 # Editor directories and files
 .vscode/*
